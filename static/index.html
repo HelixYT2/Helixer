@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dopamine Protocol V25</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Notifications -->
+        <div id="notification-container"></div>
+
+        <!-- Inventory Sidebar -->
+        <aside class="sidebar" id="inventory-panel">
+            <h2>STASH</h2>
+            <div id="inventory-list" class="inventory-grid">
+                <!-- Inventory items will be injected here -->
+            </div>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <header class="top-bar">
+                <div class="stat-box squircle">
+                    <span class="label">HIGH SCORE</span>
+                    <span class="value" id="score-value">0</span>
+                    <span class="unit">kCal</span>
+                </div>
+                <div class="stat-box squircle">
+                    <span class="label">STATUS</span>
+                    <span class="value" id="status-value">READY</span>
+                </div>
+            </header>
+
+            <div class="timer-container squircle">
+                <div id="timer-display">30:00</div>
+                <div class="timer-label">COOLDOWN</div>
+            </div>
+
+            <div class="actions">
+                <button id="btn-manual-click" class="massive-pill squircle glow-gold">
+                    MANUAL CLICK
+                </button>
+            </div>
+
+            <div class="sub-actions">
+                <button id="btn-open-game" class="massive-pill squircle glow-tech small">
+                    NEURAL BYPASS
+                </button>
+                <button id="btn-open-ai" class="massive-pill squircle glow-brain small">
+                    CORTEX LINK
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Neural Bypass Overlay -->
+    <div id="overlay-game" class="overlay hidden">
+        <button class="close-btn squircle">X</button>
+        <div class="game-container">
+            <canvas id="game-canvas"></canvas>
+            <div id="game-ui">
+                <div class="game-stat">LEVEL: <span id="game-level">1</span></div>
+                <div class="game-stat">PIPES: <span id="game-pipes">0/10</span></div>
+            </div>
+            <div id="game-start-msg">PRESS SPACE TO JUMP</div>
+        </div>
+    </div>
+
+    <!-- Cortex Link Overlay -->
+    <div id="overlay-ai" class="overlay hidden">
+        <button class="close-btn squircle">X</button>
+        <div class="cortex-container">
+            <aside class="cortex-sidebar squircle">
+                <h3>SESSION HISTORY</h3>
+                <div id="chat-history-list">
+                    <!-- History items -->
+                </div>
+            </aside>
+            <div class="cortex-main squircle">
+                <div class="cortex-header">
+                    <h2>CORTEX LINK v2.5</h2>
+                    <button id="btn-init-exam" class="action-btn squircle">INITIATE EXAM</button>
+                </div>
+                <div id="chat-output" class="chat-output">
+                    <!-- Chat messages -->
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" class="squircle" placeholder="Query the Cortex...">
+                    <button id="btn-send-chat" class="squircle">SEND</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

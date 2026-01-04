@@ -1,0 +1,18 @@
+{
+    "last_click": 0,
+    "inventory": [],
+    "high_score": 0,
+    "chat_history": [
+        {
+            "user": "Hello Cortex",
+            "ai": "I am Cortex. You said: Hello Cortex. I am ready to tutor you.",
+            "timestamp": 1767484748.7943144
+        },
+        {
+            "user": "Hello Cortex",
+            "ai": "I am Cortex. You said: Hello Cortex. I am ready to tutor you.",
+            "timestamp": 1767484801.1436014
+        }
+    ],
+    "session_max_level": 0
+}
