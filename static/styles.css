@@ -1,0 +1,397 @@
+:root {
+    --bg-dark: #000000;
+    --bg-panel: #1a1a1a;
+    --neon-tech: #00f2ff;
+    --neon-brain: #b026ff;
+    --neon-gold: #FFD700;
+    --text-main: #ffffff;
+    --text-dim: #888888;
+
+    --radius-l: 35px;
+    --radius-m: 20px;
+    --radius-s: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fallback for Cyberpunk font */
+    user-select: none;
+}
+
+body {
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100%;
+}
+
+/* Squircles */
+.squircle {
+    border-radius: var(--radius-m);
+    /* In a real production env with mask-image support we could do true squircles,
+       but standard border-radius with these values approximates the requirement effectively. */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 40%;
+    background: rgba(26, 26, 26, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-right: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.inventory-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.item-card {
+    background: #222;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: var(--radius-s);
+    border-left: 5px solid transparent;
+    transition: transform 0.2s;
+}
+
+.item-card:hover {
+    transform: scale(1.02);
+    background: #2a2a2a;
+}
+
+.rarity-common { border-left-color: #cd7f32; /* Bronze/Brown */ }
+.rarity-rare { border-left-color: #c0c0c0; /* Silver/Dark */ }
+.rarity-legendary { border-left-color: var(--neon-gold); box-shadow: 0 0 10px var(--neon-gold); }
+
+/* Dashboard */
+.dashboard {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    position: relative;
+}
+
+.top-bar {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem 2rem;
+    text-align: right;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-box .label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+.stat-box .value {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Timer */
+.timer-container {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--text-dim);
+    padding: 3rem 5rem;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+}
+
+#timer-display {
+    font-size: 6rem;
+    font-weight: 900;
+    letter-spacing: 5px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 10px currentColor;
+}
+
+.timer-active { color: #ff3333; text-shadow: 0 0 20px #ff0000 !important; }
+.timer-ready { color: var(--neon-tech); text-shadow: 0 0 20px var(--neon-tech) !important; }
+
+/* Buttons */
+.massive-pill {
+    padding: 1.5rem 4rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    text-transform: uppercase;
+    color: #000;
+    border-radius: var(--radius-l);
+}
+
+.massive-pill:active {
+    transform: scale(0.98);
+}
+
+.massive-pill.small {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    color: #fff;
+}
+
+.glow-gold {
+    background: var(--neon-gold);
+    box-shadow: 0 0 20px var(--neon-gold);
+}
+.glow-gold:hover {
+    background: #ffe033;
+    box-shadow: 0 0 40px var(--neon-gold);
+}
+.glow-gold:disabled {
+    background: #555;
+    box-shadow: none;
+    cursor: not-allowed;
+    color: #888;
+}
+
+.glow-tech {
+    background: transparent;
+    border: 2px solid var(--neon-tech);
+    color: var(--neon-tech);
+    box-shadow: 0 0 10px var(--neon-tech);
+}
+.glow-tech:hover {
+    background: rgba(0, 242, 255, 0.2);
+    box-shadow: 0 0 20px var(--neon-tech);
+}
+
+.glow-brain {
+    background: transparent;
+    border: 2px solid var(--neon-brain);
+    color: var(--neon-brain);
+    box-shadow: 0 0 10px var(--neon-brain);
+}
+.glow-brain:hover {
+    background: rgba(176, 38, 255, 0.2);
+    box-shadow: 0 0 20px var(--neon-brain);
+}
+
+.sub-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Notifications */
+#notification-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.notification {
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid var(--neon-gold);
+    color: var(--neon-gold);
+    padding: 1.5rem 3rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-m);
+    font-size: 1.5rem;
+    font-weight: bold;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    animation: pop-float-fade 1.5s forwards;
+}
+
+@keyframes pop-float-fade {
+    0% { transform: scale(0.5) translateY(0); opacity: 0; }
+    20% { transform: scale(1.1) translateY(0); opacity: 1; }
+    30% { transform: scale(1.0) translateY(0); opacity: 1; }
+    80% { transform: scale(1.0) translateY(-50px); opacity: 1; }
+    100% { transform: scale(1.0) translateY(-100px); opacity: 0; }
+}
+
+/* Overlays */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.close-btn {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: transparent;
+    border: 2px solid #555;
+    color: #555;
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+.close-btn:hover { border-color: #fff; color: #fff; }
+
+/* Game Specific */
+.game-container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    border: 2px solid var(--neon-tech);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    background: #000;
+}
+
+#game-ui {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #fff;
+    font-size: 1.2rem;
+    text-shadow: 0 2px 2px #000;
+}
+
+#game-start-msg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    color: var(--neon-tech);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Cortex AI Specific */
+.cortex-container {
+    display: flex;
+    width: 90%;
+    height: 90%;
+    gap: 1rem;
+}
+
+.cortex-sidebar {
+    width: 250px;
+    background: #111;
+    border: 1px solid var(--neon-brain);
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.cortex-main {
+    flex: 1;
+    background: #111;
+    border: 1px solid var(--neon-brain);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+.cortex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #333;
+    padding-bottom: 1rem;
+}
+
+.chat-output {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.msg {
+    padding: 1rem;
+    border-radius: var(--radius-s);
+    max-width: 80%;
+}
+.msg.user {
+    background: #222;
+    align-self: flex-end;
+    border-bottom-right-radius: 0;
+}
+.msg.ai {
+    background: rgba(176, 38, 255, 0.1);
+    align-self: flex-start;
+    border: 1px solid var(--neon-brain);
+    border-bottom-left-radius: 0;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 1rem;
+}
+
+#chat-input {
+    flex: 1;
+    background: #000;
+    border: 1px solid #555;
+    color: #fff;
+    padding: 1rem;
+    font-size: 1rem;
+}
+
+#btn-send-chat, #btn-init-exam {
+    background: var(--neon-brain);
+    color: #fff;
+    border: none;
+    padding: 0 2rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#btn-init-exam {
+    background: transparent;
+    border: 1px solid var(--neon-brain);
+    color: var(--neon-brain);
+}
+#btn-init-exam:hover {
+    background: var(--neon-brain);
+    color: #fff;
+}

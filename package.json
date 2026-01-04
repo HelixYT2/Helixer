@@ -1,0 +1,15 @@
+{
+  "name": "dopamine-protocol-v25",
+  "version": "1.0.0",
+  "description": "A high-fidelity gamified cooldown timer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
